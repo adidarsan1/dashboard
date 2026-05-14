@@ -1,0 +1,1778 @@
+<!-- Sentinel SaaS — Multi-Tenant Admin Console (Light Theme) -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    /* Light palette — warm, colorful, SaaS-grade */
+    --bg-canvas: #fbf9f4;
+    --bg-surface: #ffffff;
+    --bg-soft: #f5f1e8;
+    --bg-tint: #fefcf7;
+    --line: rgba(20,20,40,0.08);
+    --line-strong: rgba(20,20,40,0.16);
+    --ink-1: #1a1a2e;
+    --ink-2: #4a4a6a;
+    --ink-3: #8a8aa3;
+    --ink-4: #b8b8cc;
+
+    /* Vibrant accent colors */
+    --coral: #ff6b5b;
+    --coral-soft: #ffe5e0;
+    --coral-tint: #fff5f2;
+    --teal: #00b8a9;
+    --teal-soft: #d4f4f0;
+    --teal-tint: #ecfaf7;
+    --lavender: #8b7fd8;
+    --lavender-soft: #e8e4f8;
+    --lavender-tint: #f4f2fc;
+    --mustard: #f5b942;
+    --mustard-soft: #fce8c2;
+    --mustard-tint: #fef7e6;
+    --pink: #ff5ba8;
+    --pink-soft: #ffe0f0;
+    --pink-tint: #fff5fa;
+    --sky: #4a9eff;
+    --sky-soft: #d6e8ff;
+    --sky-tint: #ecf4ff;
+    --lime: #7acc3a;
+    --lime-soft: #e0f5cf;
+    --olive: #a8a832;
+
+    --r-sm: 10px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-xl: 32px;
+
+    --shadow-sm: 0 2px 8px rgba(20,20,40,0.04), 0 1px 2px rgba(20,20,40,0.06);
+    --shadow-md: 0 4px 16px rgba(20,20,40,0.06), 0 2px 4px rgba(20,20,40,0.04);
+    --shadow-lg: 0 12px 32px rgba(20,20,40,0.08), 0 4px 8px rgba(20,20,40,0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg-canvas);
+    color: var(--ink-1);
+    font-family: 'Sora', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 0% 0%, rgba(255,107,91,0.06), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(139,127,216,0.06), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(0,184,169,0.05), transparent 40%),
+      var(--bg-canvas);
+  }
+
+  /* ============ LOGIN ============ */
+  .login-wrap {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    position: relative;
+  }
+  .login-card {
+    width: min(440px, 100%);
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    padding: 44px 38px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .login-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-xl);
+    padding: 1.5px;
+    background: linear-gradient(135deg, var(--coral), var(--lavender), var(--teal));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.4;
+  }
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .brand-glyph {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--coral), var(--pink));
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(255,107,91,0.3);
+  }
+  .brand-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .login-card h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.05;
+    margin: 24px 0 8px;
+    letter-spacing: -0.02em;
+    color: var(--ink-1);
+  }
+  .login-card h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--coral), var(--lavender));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .login-card .sub {
+    color: var(--ink-2);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .field input, .field select {
+    width: 100%;
+    background: var(--bg-soft);
+    border: 1.5px solid transparent;
+    border-radius: var(--r-md);
+    color: var(--ink-1);
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    background: var(--bg-surface);
+    border-color: var(--coral);
+    box-shadow: 0 0 0 4px var(--coral-soft);
+  }
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--coral), var(--pink));
+    color: white;
+    border: none;
+    border-radius: var(--r-md);
+    padding: 16px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(255,107,91,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255,107,91,0.4);
+  }
+  .login-hint {
+    margin-top: 20px;
+    padding: 14px;
+    background: var(--mustard-tint);
+    border-radius: var(--r-sm);
+    border: 1px dashed var(--mustard);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .login-hint strong { color: var(--coral); }
+
+  /* ============ APP LAYOUT ============ */
+  .app { display: none; min-height: 100vh; }
+  .app.active { display: grid; grid-template-columns: 248px 1fr; }
+
+  .sidebar {
+    background: var(--bg-surface);
+    border-right: 1px solid var(--line);
+    padding: 28px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar .brand-mark { margin-bottom: 32px; padding: 0 6px; }
+  .sidebar h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.1;
+    margin-top: 4px;
+    color: var(--ink-1);
+  }
+  .tenant-pill {
+    margin: 0 6px 20px;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, var(--lavender-tint), var(--coral-tint));
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tenant-pill .ico {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: var(--lavender);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .tenant-pill .meta { line-height: 1.3; min-width: 0; }
+  .tenant-pill .meta b { display: block; color: var(--ink-1); font-size: 12px; }
+  .tenant-pill .meta span { font-size: 10px; color: var(--ink-3); font-family: 'JetBrains Mono', monospace; }
+
+  .nav-section {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--ink-4);
+    text-transform: uppercase;
+    margin: 20px 12px 8px;
+    font-weight: 500;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: var(--r-sm);
+    color: var(--ink-2);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover { background: var(--bg-soft); color: var(--ink-1); }
+  .nav-item.active {
+    background: linear-gradient(135deg, var(--coral-soft), var(--pink-soft));
+    color: var(--coral);
+  }
+  .nav-item .ico { width: 18px; height: 18px; }
+
+  .sidebar-foot {
+    margin-top: 28px;
+    padding: 14px;
+    background: var(--bg-soft);
+    border-radius: var(--r-md);
+  }
+  .sf-name { font-weight: 600; font-size: 13px; color: var(--ink-1); }
+  .sf-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-3);
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+  }
+  .sf-logout {
+    margin-top: 10px;
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    padding: 8px;
+    border-radius: var(--r-sm);
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .sf-logout:hover { background: var(--coral-soft); color: var(--coral); }
+
+  /* Main */
+  .main { padding: 32px 40px 60px; min-width: 0; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .topbar .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink-1);
+  }
+  .topbar .title em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--coral), var(--lavender));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .topbar .subtitle {
+    color: var(--ink-3);
+    font-size: 12px;
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+  .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .api-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-2);
+    box-shadow: var(--shadow-sm);
+  }
+  .api-status.mock { color: var(--mustard); }
+  .api-status.live { color: var(--teal); }
+  .live-dot {
+    width: 8px; height: 8px;
+    background: var(--lime);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--lime);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  .live-dot.mock { background: var(--mustard); box-shadow: 0 0 8px var(--mustard); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Stats grid */
+  .grid-top {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .grid-bot {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 1200px) {
+    .grid-top { grid-template-columns: repeat(2, 1fr); }
+    .grid-bot { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .grid-top, .grid-bot { grid-template-columns: 1fr; }
+    .app.active { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; }
+    .main { padding: 20px; }
+    .topbar .title { font-size: 32px; }
+  }
+
+  .stat {
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent, var(--coral));
+  }
+  .stat::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: var(--accent-tint, var(--coral-tint));
+    border-radius: 50%;
+    transform: translate(35%, -35%);
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  .stat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    line-height: 1.5;
+    max-width: 70%;
+    font-weight: 500;
+  }
+  .stat-ico {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--accent-soft, var(--coral-soft));
+    color: var(--accent, var(--coral));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    z-index: 1;
+    position: relative;
+  }
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink-1);
+    position: relative;
+    z-index: 1;
+  }
+  .stat-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    position: relative;
+    z-index: 1;
+  }
+  .stat-trend {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .stat-trend .up { color: var(--teal); font-weight: 600; }
+  .stat-trend .down { color: var(--coral); font-weight: 600; }
+  .stat-cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent, var(--coral));
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Charts */
+  .charts {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 1100px) { .charts { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .panel-title {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--ink-1);
+    font-weight: 500;
+  }
+  .panel-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-2);
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  /* Area chart */
+  .area-chart { height: 220px; position: relative; }
+  .area-chart svg { width: 100%; height: 100%; }
+
+  /* Donut */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 100%;
+  }
+  .donut { position: relative; width: 180px; height: 180px; flex-shrink: 0; }
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  .donut-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--ink-1);
+  }
+  .donut-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .donut-legend { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .dl-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--bg-soft);
+    border-radius: var(--r-sm);
+    font-size: 13px;
+  }
+  .dl-left { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+  .dl-right { font-family: 'JetBrains Mono', monospace; color: var(--ink-1); font-weight: 600; }
+
+  /* Table */
+  .table-panel { padding: 0; overflow: hidden; }
+  .table-head-row {
+    padding: 24px 26px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn-add {
+    background: linear-gradient(135deg, var(--teal), var(--lime));
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--r-sm);
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,184,169,0.3);
+    transition: all 0.2s;
+  }
+  .btn-add:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,184,169,0.4); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    padding: 14px 26px;
+    text-align: left;
+    font-size: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+    background: var(--bg-soft);
+  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background 0.15s; }
+  tbody tr:hover { background: var(--bg-tint); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .pill-teal { background: var(--teal-soft); color: var(--teal); }
+  .pill-coral { background: var(--coral-soft); color: var(--coral); }
+  .pill-mustard { background: var(--mustard-soft); color: #b8841a; }
+  .pill-lavender { background: var(--lavender-soft); color: var(--lavender); }
+  .pill-sky { background: var(--sky-soft); color: var(--sky); }
+  .pill-pink { background: var(--pink-soft); color: var(--pink); }
+  .pill-lime { background: var(--lime-soft); color: var(--olive); }
+
+  .row-act {
+    background: var(--bg-soft);
+    border: 1px solid transparent;
+    color: var(--ink-2);
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .row-act:hover { background: var(--teal-soft); color: var(--teal); }
+  .row-act.del:hover { background: var(--coral-soft); color: var(--coral); }
+
+  /* Modal */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20,20,40,0.35);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-bg.active { display: flex; }
+  .modal {
+    background: var(--bg-surface);
+    border-radius: var(--r-xl);
+    width: min(720px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 36px;
+    position: relative;
+    animation: rise 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: var(--shadow-lg);
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--bg-soft);
+    border: none;
+    color: var(--ink-2);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+    transition: all 0.15s;
+  }
+  .modal-close:hover { background: var(--coral-soft); color: var(--coral); }
+  .modal h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 34px;
+    margin-bottom: 4px;
+    color: var(--ink-1);
+  }
+  .modal h2 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--coral), var(--lavender));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .modal-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-bottom: 26px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* Device cards inside modal */
+  .device-list { display: flex; flex-direction: column; gap: 8px; }
+  .device-row {
+    background: var(--bg-soft);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 14px;
+    align-items: center;
+    transition: all 0.15s;
+  }
+  .device-row:hover { background: var(--coral-tint); }
+  .device-row .dev-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-1);
+    font-weight: 600;
+  }
+  .device-row .dev-meta { font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+  .device-row .dev-loc { color: var(--lavender); font-weight: 600; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ink-3);
+    font-style: italic;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--lime);
+    color: var(--olive);
+    padding: 12px 20px;
+    border-radius: var(--r-md);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 200;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-md);
+  }
+  .toast.show { transform: translateX(0); }
+  .toast.err { border-color: var(--coral); color: var(--coral); }
+
+  .api-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--mustard-soft);
+    color: #b8841a;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-left: 6px;
+  }
+
+  /* Architecture page */
+  .arch-note {
+    background: linear-gradient(135deg, var(--mustard-tint), var(--coral-tint));
+    border: 1px solid var(--mustard);
+    border-radius: var(--r-md);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .arch-note strong { color: var(--coral); }
+  .arch-note code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg-surface);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--lavender);
+  }
+</style>
+
+<!-- LOGIN -->
+<div id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">
+      <div class="brand-glyph">S</div>
+      <div class="brand-name">SENTINEL · ADMIN</div>
+    </div>
+    <h1>Welcome <em>back</em></h1>
+    <div class="sub">Sign in to your tenant workspace.</div>
+
+    <form id="login-form" onsubmit="return handleLogin(event)">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="login-email" required placeholder="admin@sentinel.io">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login-pass" required placeholder="••••••••">
+      </div>
+      <div class="field">
+        <label>Tenant</label>
+        <select id="login-tenant">
+          <option value="acme-security">ACME Security Pvt Ltd</option>
+          <option value="vinodh-homes">Vinodh Home Systems</option>
+          <option value="demo-corp">Demo Corp (Dev)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">Sign In →</button>
+    </form>
+
+    <div class="login-hint">
+      <strong>Demo credentials:</strong><br>
+      admin@sentinel.io / admin123<br>
+      manager@sentinel.io / manager123
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app">
+  <aside class="sidebar">
+    <div class="brand-mark">
+      <div class="brand-glyph">S</div>
+      <div>
+        <div class="brand-name">SENTINEL</div>
+        <h2>Admin Console</h2>
+      </div>
+    </div>
+
+    <div class="tenant-pill">
+      <div class="ico" id="tenant-ico">A</div>
+      <div class="meta">
+        <b id="tenant-name">ACME Security</b>
+        <span id="tenant-id">TENANT_ID</span>
+      </div>
+    </div>
+
+    <div class="nav-section">Monitoring</div>
+    <div class="nav-item active" data-page="dashboard" onclick="goPage('dashboard')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" data-page="users" onclick="goPage('users')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      Customers
+    </div>
+    <div class="nav-item" data-page="subs" onclick="goPage('subs')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Subscriptions
+    </div>
+
+    <div class="nav-section">System</div>
+    <div class="nav-item" data-page="api" onclick="goPage('api')">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      API & Cloud
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="sf-name" id="sf-name">Admin</div>
+      <div class="sf-role" id="sf-role">SUPER_ADMIN</div>
+      <button class="sf-logout" onclick="handleLogout()">SIGN OUT</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="title" id="page-title">Fleet <em>overview</em></div>
+        <div class="subtitle" id="page-subtitle">REAL-TIME · LIVE METRICS</div>
+      </div>
+      <div class="top-actions">
+        <div class="api-status mock" id="api-status">
+          <span class="live-dot mock"></span>
+          <span id="api-status-text">MOCK DATA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page active">
+      <div class="grid-top">
+        <div class="stat" style="--accent: var(--pink); --accent-soft: var(--pink-soft); --accent-tint: var(--pink-tint);" onclick="openDeviceModal('motion')">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Motion<br>Detected · 24h</div>
+              <div class="stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="kpi-motion">0</div>
+          </div>
+          <div class="stat-foot">
+            <div class="stat-trend"><span class="up">▲ 12%</span> vs yesterday</div>
+            <div class="stat-cta">VIEW →</div>
+          </div>
+        </div>
+
+        <div class="stat" style="--accent: var(--teal); --accent-soft: var(--teal-soft); --accent-tint: var(--teal-tint);" onclick="openDeviceModal('active')">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Active<br>Devices</div>
+              <div class="stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="kpi-active">0</div>
+          </div>
+          <div class="stat-foot">
+            <div class="stat-trend"><span class="up">▲ 3</span> this week</div>
+            <div class="stat-cta">VIEW →</div>
+          </div>
+        </div>
+
+        <div class="stat" style="--accent: var(--coral); --accent-soft: var(--coral-soft); --accent-tint: var(--coral-tint);" onclick="openDeviceModal('inactive')">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Inactive<br>Devices</div>
+              <div class="stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="kpi-inactive">0</div>
+          </div>
+          <div class="stat-foot">
+            <div class="stat-trend"><span class="down">▼ 1</span> vs last week</div>
+            <div class="stat-cta">VIEW →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-bot">
+        <div class="stat" style="--accent: var(--mustard); --accent-soft: var(--mustard-soft); --accent-tint: var(--mustard-tint);" onclick="openDeviceModal('battery')">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">On<br>Battery</div>
+              <div class="stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="kpi-battery">0</div>
+          </div>
+          <div class="stat-foot">
+            <div class="stat-trend">Avg: <span style="color:var(--mustard);font-weight:600;">68%</span></div>
+            <div class="stat-cta">VIEW →</div>
+          </div>
+        </div>
+
+        <div class="stat" style="--accent: var(--pink); --accent-soft: var(--pink-soft); --accent-tint: var(--pink-tint);" onclick="openDeviceModal('recharge')">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Recharge Due<br>(30 Days)</div>
+              <div class="stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="kpi-recharge">0</div>
+          </div>
+          <div class="stat-foot">
+            <div class="stat-trend"><span class="down">⚠ ACTION</span> needed</div>
+            <div class="stat-cta">VIEW →</div>
+          </div>
+        </div>
+
+        <div class="stat" style="--accent: var(--sky); --accent-soft: var(--sky-soft); --accent-tint: var(--sky-tint);" onclick="openDeviceModal('prod')">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Production<br>Mode</div>
+              <div class="stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="kpi-prod">0</div>
+          </div>
+          <div class="stat-foot">
+            <div class="stat-trend">Uptime <span class="up">99.8%</span></div>
+            <div class="stat-cta">VIEW →</div>
+          </div>
+        </div>
+
+        <div class="stat" style="--accent: var(--lavender); --accent-soft: var(--lavender-soft); --accent-tint: var(--lavender-tint);" onclick="openDeviceModal('test')">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Test<br>Mode</div>
+              <div class="stat-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V2"/><line x1="9" y1="2" x2="15" y2="2"/></svg>
+              </div>
+            </div>
+            <div class="stat-value" id="kpi-test">0</div>
+          </div>
+          <div class="stat-foot">
+            <div class="stat-trend">QA cycle <span style="color:var(--lavender);font-weight:600;">active</span></div>
+            <div class="stat-cta">VIEW →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Motion activity</div>
+              <div class="panel-sub">EVENTS · LAST 7 DAYS</div>
+            </div>
+            <div class="legend">
+              <div class="legend-item"><span class="legend-dot" style="background:var(--coral);"></span>Indoor</div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--lavender);"></span>Outdoor</div>
+              <div class="legend-item"><span class="legend-dot" style="background:var(--mustard);"></span>Entry</div>
+            </div>
+          </div>
+          <div class="area-chart" id="area-chart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Fleet status</div>
+              <div class="panel-sub">DISTRIBUTION</div>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut">
+              <svg viewBox="0 0 36 36" style="width:100%;height:100%;transform:rotate(-90deg);">
+                <circle cx="18" cy="18" r="14" fill="none" stroke="var(--bg-soft)" stroke-width="4.5"/>
+                <circle id="donut-active" cx="18" cy="18" r="14" fill="none" stroke="var(--teal)" stroke-width="4.5" stroke-dasharray="0 100" stroke-linecap="round"/>
+                <circle id="donut-test" cx="18" cy="18" r="14" fill="none" stroke="var(--lavender)" stroke-width="4.5" stroke-dasharray="0 100" stroke-linecap="round"/>
+                <circle id="donut-inactive" cx="18" cy="18" r="14" fill="none" stroke="var(--coral)" stroke-width="4.5" stroke-dasharray="0 100" stroke-linecap="round"/>
+              </svg>
+              <div class="donut-center">
+                <div>
+                  <div class="donut-num" id="donut-total">0</div>
+                  <div class="donut-lbl">Total</div>
+                </div>
+              </div>
+            </div>
+            <div class="donut-legend" id="donut-legend"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USERS -->
+    <section id="page-users" class="page">
+      <div class="panel table-panel">
+        <div class="table-head-row">
+          <div>
+            <div class="panel-title">Customer accounts</div>
+            <div class="panel-sub">USERS · DEVICES · PLANS</div>
+          </div>
+          <button class="btn-add" onclick="openUserForm()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Customer
+          </button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr>
+              <th>Name</th><th>Email</th><th>Devices</th><th>Plan</th><th>Status</th><th>Joined</th><th></th>
+            </tr></thead>
+            <tbody id="user-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBSCRIPTIONS -->
+    <section id="page-subs" class="page">
+      <div class="grid-top" style="margin-bottom:24px;">
+        <div class="stat" style="--accent: var(--teal); --accent-soft: var(--teal-soft); --accent-tint: var(--teal-tint); cursor: default;">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Active<br>Subscriptions</div>
+              <div class="stat-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+            </div>
+            <div class="stat-value" id="sub-active">0</div>
+          </div>
+          <div class="stat-foot"><div class="stat-trend">MRR <span class="up">↑ healthy</span></div></div>
+        </div>
+        <div class="stat" style="--accent: var(--mustard); --accent-soft: var(--mustard-soft); --accent-tint: var(--mustard-tint); cursor: default;">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Expiring<br>Soon · 30d</div>
+              <div class="stat-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            </div>
+            <div class="stat-value" id="sub-expiring">0</div>
+          </div>
+          <div class="stat-foot"><div class="stat-trend">renewal outreach</div></div>
+        </div>
+        <div class="stat" style="--accent: var(--lavender); --accent-soft: var(--lavender-soft); --accent-tint: var(--lavender-tint); cursor: default;">
+          <div>
+            <div class="stat-head">
+              <div class="stat-label">Monthly<br>Revenue (₹)</div>
+              <div class="stat-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            </div>
+            <div class="stat-value" id="sub-revenue">₹0</div>
+          </div>
+          <div class="stat-foot"><div class="stat-trend"><span class="up">▲ 8%</span> MoM</div></div>
+        </div>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="table-head-row">
+          <div>
+            <div class="panel-title">Subscription ledger</div>
+            <div class="panel-sub">PLAN · BILLING · STATUS</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr>
+              <th>Customer</th><th>Plan</th><th>Price / mo</th><th>Devices</th><th>Renews</th><th>Status</th>
+            </tr></thead>
+            <tbody id="sub-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- API & CLOUD page -->
+    <section id="page-api" class="page">
+      <div class="arch-note">
+        <strong>API integration mode:</strong> Currently running in <code>MOCK</code> mode using local data. Configure your AWS endpoint below to switch to <code>LIVE</code> mode — the dashboard will automatically fetch from your real backend. All API calls go through a single abstraction layer in <code>window.SentinelAPI</code>, so no UI code changes needed when switching.
+      </div>
+
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Cloud connection</div>
+            <div class="panel-sub">AWS API GATEWAY ENDPOINT</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Mode</label>
+          <select id="api-mode" onchange="toggleApiMode()">
+            <option value="mock">Mock (local data)</option>
+            <option value="live">Live (AWS endpoint)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>API Base URL</label>
+          <input id="api-url" placeholder="https://api.sentinel.acme.com/v1" value="https://api.sentinel.acme.com/v1">
+        </div>
+        <div class="field">
+          <label>API Key / Bearer Token</label>
+          <input type="password" id="api-key" placeholder="eyJhbGciOi...">
+        </div>
+        <button class="btn-add" onclick="saveApiConfig()" style="margin-top:8px;">Save & Test Connection</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">API endpoints</div>
+            <div class="panel-sub">EXPECTED CONTRACT · REST/JSON</div>
+          </div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:2;color:var(--ink-2);">
+          <div><span style="color:var(--teal);font-weight:600;">GET</span> /tenants/{tenantId}/devices <span class="api-badge">LIST</span></div>
+          <div><span style="color:var(--teal);font-weight:600;">GET</span> /tenants/{tenantId}/devices/{deviceId} <span class="api-badge">DETAIL</span></div>
+          <div><span style="color:var(--mustard);font-weight:600;">POST</span> /tenants/{tenantId}/devices <span class="api-badge">CREATE</span></div>
+          <div><span style="color:var(--lavender);font-weight:600;">PATCH</span> /tenants/{tenantId}/devices/{deviceId} <span class="api-badge">UPDATE</span></div>
+          <div><span style="color:var(--teal);font-weight:600;">GET</span> /tenants/{tenantId}/users <span class="api-badge">LIST</span></div>
+          <div><span style="color:var(--mustard);font-weight:600;">POST</span> /tenants/{tenantId}/users <span class="api-badge">CREATE</span></div>
+          <div><span style="color:var(--lavender);font-weight:600;">PATCH</span> /tenants/{tenantId}/users/{userId} <span class="api-badge">UPDATE</span></div>
+          <div><span style="color:var(--coral);font-weight:600;">DELETE</span> /tenants/{tenantId}/users/{userId} <span class="api-badge">REMOVE</span></div>
+          <div><span style="color:var(--teal);font-weight:600;">GET</span> /tenants/{tenantId}/metrics/dashboard <span class="api-badge">KPI</span></div>
+          <div><span style="color:var(--teal);font-weight:600;">WS</span> wss://stream.sentinel.../tenants/{tenantId}/events <span class="api-badge">REALTIME</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modal-content"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // ============= AUTH =============
+  const AUTH_USERS = [
+    { email: 'admin@sentinel.io', pass: 'admin123', name: 'P. Adithyan', role: 'SUPER_ADMIN' },
+    { email: 'manager@sentinel.io', pass: 'manager123', name: 'Field Manager', role: 'MANAGER' }
+  ];
+
+  const TENANTS = {
+    'acme-security': { name: 'ACME Security Pvt Ltd', short: 'A', id: 'TNT_AC1' },
+    'vinodh-homes': { name: 'Vinodh Home Systems', short: 'V', id: 'TNT_VH2' },
+    'demo-corp': { name: 'Demo Corp (Dev)', short: 'D', id: 'TNT_DM3' }
+  };
+
+  const PLAN_PRICES = { 'Basic': 499, 'Pro': 1499, 'Enterprise': 4999 };
+
+  let state = {
+    users: [],
+    devices: [],
+    currentUser: null,
+    tenant: null,
+    apiMode: 'mock',
+    apiUrl: '',
+    apiKey: ''
+  };
+
+  // ============= API ABSTRACTION LAYER =============
+  // This is the seam — swap mock → live by changing state.apiMode
+  // Real AWS backend just needs to match this contract
+
+  window.SentinelAPI = {
+    async getDevices() {
+      if (state.apiMode === 'live') {
+        return fetch(`${state.apiUrl}/tenants/${state.tenant.id}/devices`, {
+          headers: { 'Authorization': `Bearer ${state.apiKey}` }
+        }).then(r => r.json());
+      }
+      return state.devices;
+    },
+    async getUsers() {
+      if (state.apiMode === 'live') {
+        return fetch(`${state.apiUrl}/tenants/${state.tenant.id}/users`, {
+          headers: { 'Authorization': `Bearer ${state.apiKey}` }
+        }).then(r => r.json());
+      }
+      return state.users;
+    },
+    async createUser(payload) {
+      if (state.apiMode === 'live') {
+        return fetch(`${state.apiUrl}/tenants/${state.tenant.id}/users`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${state.apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(r => r.json());
+      }
+      const newUser = { id: 'u' + Date.now(), ...payload };
+      state.users.push(newUser);
+      await saveLocal();
+      return newUser;
+    },
+    async updateUser(id, payload) {
+      if (state.apiMode === 'live') {
+        return fetch(`${state.apiUrl}/tenants/${state.tenant.id}/users/${id}`, {
+          method: 'PATCH',
+          headers: { 'Authorization': `Bearer ${state.apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(r => r.json());
+      }
+      const u = state.users.find(x => x.id === id);
+      Object.assign(u, payload);
+      await saveLocal();
+      return u;
+    },
+    async deleteUser(id) {
+      if (state.apiMode === 'live') {
+        return fetch(`${state.apiUrl}/tenants/${state.tenant.id}/users/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${state.apiKey}` }
+        });
+      }
+      state.users = state.users.filter(u => u.id !== id);
+      state.devices = state.devices.filter(d => d.userId !== id);
+      await saveLocal();
+    },
+    async createDevice(payload) {
+      if (state.apiMode === 'live') {
+        return fetch(`${state.apiUrl}/tenants/${state.tenant.id}/devices`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${state.apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(r => r.json());
+      }
+      const newDev = { id: 'DEV-' + (1000 + state.devices.length), ...payload };
+      state.devices.push(newDev);
+      await saveLocal();
+      return newDev;
+    }
+  };
+
+  // ============= SEED DATA =============
+  const SEED_USERS = [
+    { id: 'u1', name: 'Ravi Kumar', email: 'ravi.k@example.com', phone: '+91 98765 43210', plan: 'Pro', status: 'active', joined: '2025-08-14' },
+    { id: 'u2', name: 'Priya Sharma', email: 'priya.s@example.com', phone: '+91 99887 76655', plan: 'Enterprise', status: 'active', joined: '2025-06-02' },
+    { id: 'u3', name: 'Arjun Mehta', email: 'arjun.m@example.com', phone: '+91 97654 32100', plan: 'Basic', status: 'expiring', joined: '2025-10-21' },
+    { id: 'u4', name: 'Lakshmi Iyer', email: 'lakshmi.i@example.com', phone: '+91 95432 10987', plan: 'Pro', status: 'active', joined: '2025-09-08' },
+    { id: 'u5', name: 'Karthik Raja', email: 'karthik.r@example.com', phone: '+91 91234 56789', plan: 'Basic', status: 'inactive', joined: '2025-04-15' }
+  ];
+
+  const SEED_DEVICES = (() => {
+    const out = [];
+    const types = ['Indoor Cam', 'Outdoor Cam', 'Door Sensor', 'Motion Sensor', 'Smart Lock'];
+    const userIds = ['u1','u1','u1','u2','u2','u2','u2','u2','u3','u4','u4','u5'];
+    userIds.forEach((uid, i) => {
+      const mode = Math.random() < 0.5 ? 'production' : 'test';
+      const onBattery = Math.random() < 0.4;
+      const charge = onBattery ? Math.floor(Math.random() * 100) : 100;
+      const active = Math.random() < 0.85;
+      out.push({
+        id: 'DEV-' + (1000 + i),
+        userId: uid,
+        type: types[i % types.length],
+        mode, active, onBattery, charge,
+        motionLast24h: Math.floor(Math.random() * 12),
+        installed: '2025-' + String(1 + (i % 12)).padStart(2,'0') + '-' + String(1 + (i % 28)).padStart(2,'0'),
+        location: ['Living Room','Front Door','Garage','Backyard','Bedroom'][i % 5]
+      });
+    });
+    return out;
+  })();
+
+  // ============= STORAGE =============
+  async function loadLocal() {
+    try {
+      const u = await (async k => { const v = localStorage.getItem(k); if (v === null) throw new Error("not found"); return { value: v }; })('sentinel:users');
+      state.users = JSON.parse(u.value);
+    } catch(e) {
+      state.users = SEED_USERS;
+      try { await localStorage.setItem('sentinel:users', JSON.stringify(SEED_USERS)); } catch(_) {}
+    }
+    try {
+      const d = await (async k => { const v = localStorage.getItem(k); if (v === null) throw new Error("not found"); return { value: v }; })('sentinel:devices');
+      state.devices = JSON.parse(d.value);
+    } catch(e) {
+      state.devices = SEED_DEVICES;
+      try { await localStorage.setItem('sentinel:devices', JSON.stringify(SEED_DEVICES)); } catch(_) {}
+    }
+    try {
+      const c = await (async k => { const v = localStorage.getItem(k); if (v === null) throw new Error("not found"); return { value: v }; })('sentinel:apiConfig');
+      const cfg = JSON.parse(c.value);
+      state.apiMode = cfg.mode || 'mock';
+      state.apiUrl = cfg.url || '';
+      state.apiKey = cfg.key || '';
+    } catch(e) {}
+  }
+  async function saveLocal() {
+    try {
+      await localStorage.setItem('sentinel:users', JSON.stringify(state.users));
+      await localStorage.setItem('sentinel:devices', JSON.stringify(state.devices));
+    } catch(e) {}
+  }
+
+  // ============= AUTH HANDLERS =============
+  function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim().toLowerCase();
+    const pass = document.getElementById('login-pass').value;
+    const tenantKey = document.getElementById('login-tenant').value;
+    const user = AUTH_USERS.find(u => u.email === email && u.pass === pass);
+    if (!user) { toast('Invalid credentials', true); return false; }
+    state.currentUser = user;
+    state.tenant = TENANTS[tenantKey];
+    document.getElementById('sf-name').textContent = user.name;
+    document.getElementById('sf-role').textContent = user.role;
+    document.getElementById('tenant-name').textContent = state.tenant.name;
+    document.getElementById('tenant-id').textContent = state.tenant.id;
+    document.getElementById('tenant-ico').textContent = state.tenant.short;
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('app').classList.add('active');
+    updateApiStatus();
+    renderAll();
+    toast('Welcome, ' + user.name.split(' ')[0]);
+    return false;
+  }
+  function handleLogout() {
+    state.currentUser = null;
+    document.getElementById('login').style.display = 'grid';
+    document.getElementById('app').classList.remove('active');
+    document.getElementById('login-form').reset();
+  }
+
+  // ============= NAV =============
+  function goPage(p) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === p));
+    document.querySelectorAll('.page').forEach(pg => pg.classList.toggle('active', pg.id === 'page-' + p));
+    const titles = {
+      dashboard: ['Fleet <em>overview</em>', 'REAL-TIME · LIVE METRICS'],
+      users: ['Customer <em>accounts</em>', 'USERS · DEVICES · PLANS'],
+      subs: ['Subscription <em>ledger</em>', 'BILLING · RENEWALS · MRR'],
+      api: ['API <em>& cloud</em>', 'INTEGRATION · ENDPOINTS · KEYS']
+    };
+    document.getElementById('page-title').innerHTML = titles[p][0];
+    document.getElementById('page-subtitle').textContent = titles[p][1];
+
+    if (p === 'api') {
+      document.getElementById('api-mode').value = state.apiMode;
+      document.getElementById('api-url').value = state.apiUrl || 'https://api.sentinel.acme.com/v1';
+      document.getElementById('api-key').value = state.apiKey || '';
+    }
+  }
+
+  function updateApiStatus() {
+    const el = document.getElementById('api-status');
+    const txt = document.getElementById('api-status-text');
+    if (state.apiMode === 'live') {
+      el.classList.add('live'); el.classList.remove('mock');
+      el.querySelector('.live-dot').classList.remove('mock');
+      txt.textContent = 'LIVE · AWS';
+    } else {
+      el.classList.add('mock'); el.classList.remove('live');
+      el.querySelector('.live-dot').classList.add('mock');
+      txt.textContent = 'MOCK DATA';
+    }
+  }
+  function toggleApiMode() {
+    state.apiMode = document.getElementById('api-mode').value;
+    updateApiStatus();
+  }
+  async function saveApiConfig() {
+    state.apiMode = document.getElementById('api-mode').value;
+    state.apiUrl = document.getElementById('api-url').value.trim();
+    state.apiKey = document.getElementById('api-key').value.trim();
+    try {
+      await localStorage.setItem('sentinel:apiConfig', JSON.stringify({
+        mode: state.apiMode, url: state.apiUrl, key: state.apiKey
+      }));
+    } catch(e) {}
+    updateApiStatus();
+    toast(state.apiMode === 'live' ? 'Switched to LIVE mode' : 'Saved · MOCK mode');
+    renderAll();
+  }
+
+  // ============= KPIs =============
+  async function renderKpis() {
+    const d = await window.SentinelAPI.getDevices();
+    const k = {
+      motion: d.reduce((s, x) => s + x.motionLast24h, 0),
+      active: d.filter(x => x.active).length,
+      inactive: d.filter(x => !x.active).length,
+      battery: d.filter(x => x.onBattery).length,
+      recharge: d.filter(x => x.onBattery && x.charge < 30).length,
+      prod: d.filter(x => x.mode === 'production').length,
+      test: d.filter(x => x.mode === 'test').length,
+      total: d.length
+    };
+    document.getElementById('kpi-motion').textContent = k.motion;
+    document.getElementById('kpi-active').textContent = k.active;
+    document.getElementById('kpi-inactive').textContent = k.inactive;
+    document.getElementById('kpi-battery').textContent = k.battery;
+    document.getElementById('kpi-recharge').textContent = k.recharge;
+    document.getElementById('kpi-prod').textContent = k.prod;
+    document.getElementById('kpi-test').textContent = k.test;
+    document.getElementById('donut-total').textContent = k.total;
+
+    const total = k.total || 1;
+    const aPct = Math.max(0, (k.active - k.test) / total * 100);
+    const tPct = k.test / total * 100;
+    const iPct = k.inactive / total * 100;
+    document.getElementById('donut-active').setAttribute('stroke-dasharray', `${aPct} ${100-aPct}`);
+    document.getElementById('donut-test').setAttribute('stroke-dasharray', `${tPct} ${100-tPct}`);
+    document.getElementById('donut-test').setAttribute('stroke-dashoffset', `${-aPct}`);
+    document.getElementById('donut-inactive').setAttribute('stroke-dasharray', `${iPct} ${100-iPct}`);
+    document.getElementById('donut-inactive').setAttribute('stroke-dashoffset', `${-(aPct + tPct)}`);
+
+    document.getElementById('donut-legend').innerHTML = `
+      <div class="dl-row"><span class="dl-left"><span class="legend-dot" style="background:var(--teal);"></span>Production</span><span class="dl-right">${Math.max(0, k.active - k.test)}</span></div>
+      <div class="dl-row"><span class="dl-left"><span class="legend-dot" style="background:var(--lavender);"></span>Test mode</span><span class="dl-right">${k.test}</span></div>
+      <div class="dl-row"><span class="dl-left"><span class="legend-dot" style="background:var(--coral);"></span>Inactive</span><span class="dl-right">${k.inactive}</span></div>
+    `;
+  }
+
+  function renderAreaChart() {
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const data = days.map(() => ({
+      indoor: 4 + Math.floor(Math.random() * 12),
+      outdoor: 3 + Math.floor(Math.random() * 10),
+      entry: 1 + Math.floor(Math.random() * 6)
+    }));
+    const w = 600, h = 200, pad = 30;
+    const maxY = 35;
+    const xStep = (w - pad * 2) / (days.length - 1);
+    const pathFor = (series, key, color, fill) => {
+      const pts = series.map((d, i) => [pad + i * xStep, h - pad - (d[key] / maxY) * (h - pad * 2)]);
+      const line = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0] + ',' + p[1]).join(' ');
+      const area = line + ` L${pts[pts.length-1][0]},${h-pad} L${pts[0][0]},${h-pad} Z`;
+      return { line, area, color, fill };
+    };
+    const series = [
+      pathFor(data, 'indoor', 'var(--coral)', 'rgba(255,107,91,0.15)'),
+      pathFor(data, 'outdoor', 'var(--lavender)', 'rgba(139,127,216,0.15)'),
+      pathFor(data, 'entry', 'var(--mustard)', 'rgba(245,185,66,0.15)')
+    ];
+    let gridLines = '';
+    for (let i = 0; i <= 4; i++) {
+      const y = pad + i * ((h - pad * 2) / 4);
+      gridLines += `<line x1="${pad}" y1="${y}" x2="${w-pad}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 4"/>`;
+    }
+    let xLabels = days.map((d, i) =>
+      `<text x="${pad + i * xStep}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="var(--ink-3)">${d}</text>`
+    ).join('');
+
+    const svg = `
+      <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">
+        ${gridLines}
+        ${series.map(s => `<path d="${s.area}" fill="${s.fill}"/>`).join('')}
+        ${series.map(s => `<path d="${s.line}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+        ${xLabels}
+      </svg>
+    `;
+    document.getElementById('area-chart').innerHTML = svg;
+  }
+
+  // ============= MODAL — DEVICES =============
+  async function filterDevices(kind) {
+    const d = await window.SentinelAPI.getDevices();
+    const map = {
+      motion: d.filter(x => x.motionLast24h > 0).sort((a,b) => b.motionLast24h - a.motionLast24h),
+      active: d.filter(x => x.active),
+      inactive: d.filter(x => !x.active),
+      battery: d.filter(x => x.onBattery),
+      recharge: d.filter(x => x.onBattery && x.charge < 30),
+      prod: d.filter(x => x.mode === 'production'),
+      test: d.filter(x => x.mode === 'test')
+    };
+    return map[kind] || [];
+  }
+  function modalTitle(kind) {
+    return {
+      motion: 'Motion <em>events</em>',
+      active: 'Active <em>devices</em>',
+      inactive: 'Inactive <em>devices</em>',
+      battery: 'Battery-powered <em>units</em>',
+      recharge: 'Recharge <em>queue</em>',
+      prod: 'Production <em>fleet</em>',
+      test: 'Test <em>mode</em>'
+    }[kind] || 'Devices';
+  }
+  async function openDeviceModal(kind) {
+    const list = await filterDevices(kind);
+    const users = await window.SentinelAPI.getUsers();
+    const content = document.getElementById('modal-content');
+    content.innerHTML = `
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h2>${modalTitle(kind)}</h2>
+      <div class="modal-sub">${list.length} DEVICE${list.length === 1 ? '' : 'S'}</div>
+      <div class="device-list">
+        ${list.length === 0 ? '<div class="empty-state">No devices in this state.</div>' :
+          list.map(d => {
+            const owner = users.find(u => u.id === d.userId);
+            const modePill = d.mode === 'production' ? '<span class="pill pill-sky">PROD</span>' : '<span class="pill pill-lavender">TEST</span>';
+            const statusPill = d.active ? '<span class="pill pill-teal">● ONLINE</span>' : '<span class="pill pill-coral">● OFFLINE</span>';
+            const battPill = d.onBattery ?
+              (d.charge < 30 ? `<span class="pill pill-coral">⚡ ${d.charge}%</span>` : `<span class="pill pill-mustard">⚡ ${d.charge}%</span>`) :
+              '<span class="pill pill-teal">⏚ WIRED</span>';
+            return `
+              <div class="device-row">
+                <div>
+                  <div class="dev-id">${d.id} · ${d.type}</div>
+                  <div class="dev-meta">${owner ? owner.name : 'Unassigned'} · <span class="dev-loc">${d.location}</span> · Installed ${d.installed}</div>
+                  ${d.motionLast24h > 0 ? `<div class="dev-meta" style="color:var(--pink);margin-top:4px;font-weight:600;">⚡ ${d.motionLast24h} motion event${d.motionLast24h === 1 ? '' : 's'} · 24h</div>` : ''}
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">${modePill}${statusPill}</div>
+                <div>${battPill}</div>
+              </div>
+            `;
+          }).join('')
+        }
+      </div>
+    `;
+    document.getElementById('modal-bg').classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('modal-bg').classList.remove('active');
+  }
+
+  // ============= USERS TABLE =============
+  function planPill(plan) {
+    return { 'Basic': 'pill-sky', 'Pro': 'pill-lavender', 'Enterprise': 'pill-pink' }[plan] || 'pill-sky';
+  }
+  function statusPillClass(s) {
+    return { 'active': 'pill-teal', 'expiring': 'pill-mustard', 'inactive': 'pill-coral' }[s] || 'pill-sky';
+  }
+  async function renderUsers() {
+    const tb = document.getElementById('user-tbody');
+    if (!tb) return;
+    const users = await window.SentinelAPI.getUsers();
+    const devices = await window.SentinelAPI.getDevices();
+    tb.innerHTML = users.map(u => {
+      const dvCount = devices.filter(d => d.userId === u.id).length;
+      return `
+        <tr>
+          <td><strong>${u.name}</strong></td>
+          <td style="color:var(--ink-3);">${u.email}</td>
+          <td><span class="pill pill-lime">${dvCount} DEVICE${dvCount === 1 ? '' : 'S'}</span></td>
+          <td><span class="pill ${planPill(u.plan)}">${u.plan.toUpperCase()}</span></td>
+          <td><span class="pill ${statusPillClass(u.status)}">${u.status.toUpperCase()}</span></td>
+          <td style="color:var(--ink-3);font-family:'JetBrains Mono',monospace;font-size:11px;">${u.joined}</td>
+          <td style="display:flex;gap:6px;">
+            <button class="row-act" onclick="openUserForm('${u.id}')">EDIT</button>
+            <button class="row-act del" onclick="deleteUser('${u.id}')">DEL</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  async function openUserForm(id) {
+    const users = await window.SentinelAPI.getUsers();
+    const editing = id ? users.find(u => u.id === id) : null;
+    const content = document.getElementById('modal-content');
+    content.innerHTML = `
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h2>${editing ? 'Edit' : 'New'} <em>customer</em></h2>
+      <div class="modal-sub">${editing ? 'UPDATE ACCOUNT' : 'ADD CUSTOMER & DEVICE'}</div>
+      <form onsubmit="return saveUser(event, ${editing ? `'${editing.id}'` : 'null'})">
+        <div class="grid-2">
+          <div class="field"><label>Full name</label><input id="f-name" required value="${editing?.name || ''}"></div>
+          <div class="field"><label>Email</label><input type="email" id="f-email" required value="${editing?.email || ''}"></div>
+          <div class="field"><label>Phone</label><input id="f-phone" required value="${editing?.phone || ''}"></div>
+          <div class="field"><label>Joined</label><input type="date" id="f-joined" required value="${editing?.joined || new Date().toISOString().slice(0,10)}"></div>
+          <div class="field"><label>Plan</label>
+            <select id="f-plan" required>
+              <option value="Basic" ${editing?.plan === 'Basic' ? 'selected' : ''}>Basic — ₹499/mo</option>
+              <option value="Pro" ${editing?.plan === 'Pro' ? 'selected' : ''}>Pro — ₹1499/mo</option>
+              <option value="Enterprise" ${editing?.plan === 'Enterprise' ? 'selected' : ''}>Enterprise — ₹4999/mo</option>
+            </select>
+          </div>
+          <div class="field"><label>Status</label>
+            <select id="f-status" required>
+              <option value="active" ${editing?.status === 'active' ? 'selected' : ''}>Active</option>
+              <option value="expiring" ${editing?.status === 'expiring' ? 'selected' : ''}>Expiring soon</option>
+              <option value="inactive" ${editing?.status === 'inactive' ? 'selected' : ''}>Inactive</option>
+            </select>
+          </div>
+        </div>
+        ${!editing ? `
+        <div class="field" style="margin-top:8px;">
+          <label>Initial device (optional)</label>
+          <div class="grid-2">
+            <select id="f-dev-type">
+              <option value="">— No device yet —</option>
+              <option>Indoor Cam</option>
+              <option>Outdoor Cam</option>
+              <option>Door Sensor</option>
+              <option>Motion Sensor</option>
+              <option>Smart Lock</option>
+            </select>
+            <input id="f-dev-loc" placeholder="Location (e.g. Living Room)">
+          </div>
+        </div>
+        ` : ''}
+        <button type="submit" class="btn-primary" style="margin-top:16px;">${editing ? 'Save changes' : 'Create customer'}</button>
+      </form>
+    `;
+    document.getElementById('modal-bg').classList.add('active');
+  }
+
+  async function saveUser(e, id) {
+    e.preventDefault();
+    const payload = {
+      name: document.getElementById('f-name').value.trim(),
+      email: document.getElementById('f-email').value.trim(),
+      phone: document.getElementById('f-phone').value.trim(),
+      joined: document.getElementById('f-joined').value,
+      plan: document.getElementById('f-plan').value,
+      status: document.getElementById('f-status').value
+    };
+    if (id) {
+      await window.SentinelAPI.updateUser(id, payload);
+      toast('Customer updated');
+    } else {
+      const newUser = await window.SentinelAPI.createUser(payload);
+      const devType = document.getElementById('f-dev-type').value;
+      if (devType) {
+        const devLoc = document.getElementById('f-dev-loc').value || 'Default';
+        await window.SentinelAPI.createDevice({
+          userId: newUser.id, type: devType,
+          mode: 'production', active: true, onBattery: false, charge: 100,
+          motionLast24h: 0, installed: payload.joined, location: devLoc
+        });
+      }
+      toast('Customer added');
+    }
+    closeModal();
+    renderAll();
+    return false;
+  }
+
+  async function deleteUser(id) {
+    if (!confirm('Delete this customer and their devices?')) return;
+    await window.SentinelAPI.deleteUser(id);
+    renderAll();
+    toast('Customer removed');
+  }
+
+  // ============= SUBSCRIPTIONS =============
+  async function renderSubs() {
+    const users = await window.SentinelAPI.getUsers();
+    const devices = await window.SentinelAPI.getDevices();
+    const active = users.filter(u => u.status === 'active').length;
+    const expiring = users.filter(u => u.status === 'expiring').length;
+    const revenue = users.filter(u => u.status !== 'inactive').reduce((s, u) => s + (PLAN_PRICES[u.plan] || 0), 0);
+    document.getElementById('sub-active').textContent = active;
+    document.getElementById('sub-expiring').textContent = expiring;
+    document.getElementById('sub-revenue').textContent = '₹' + revenue.toLocaleString('en-IN');
+
+    const tb = document.getElementById('sub-tbody');
+    if (!tb) return;
+    tb.innerHTML = users.map(u => {
+      const dvCount = devices.filter(d => d.userId === u.id).length;
+      const renew = new Date(u.joined);
+      renew.setMonth(renew.getMonth() + (u.plan === 'Enterprise' ? 12 : 1));
+      const renewStr = renew.toISOString().slice(0, 10);
+      return `
+        <tr>
+          <td><strong>${u.name}</strong><div style="color:var(--ink-3);font-size:11px;font-family:'JetBrains Mono',monospace;">${u.email}</div></td>
+          <td><span class="pill ${planPill(u.plan)}">${u.plan.toUpperCase()}</span></td>
+          <td style="font-family:'JetBrains Mono',monospace;color:var(--ink-1);font-weight:600;">₹${PLAN_PRICES[u.plan]}</td>
+          <td>${dvCount}</td>
+          <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-2);">${renewStr}</td>
+          <td><span class="pill ${statusPillClass(u.status)}">${u.status.toUpperCase()}</span></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // ============= MISC =============
+  function toast(msg, isErr) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.toggle('err', !!isErr);
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  async function renderAll() {
+    await renderKpis();
+    renderAreaChart();
+    await renderUsers();
+    await renderSubs();
+  }
+
+  // ============= INIT =============
+  (async () => { await loadLocal(); })();
+</script>
